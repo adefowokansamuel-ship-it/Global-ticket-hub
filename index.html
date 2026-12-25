@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Ticket Hub</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:white;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929}
+.logo{color:#d6ad55;font-size:23px;font-weight:bold}
+nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{text-align:center;padding:95px 20px;background:linear-gradient(135deg,#17130b,#080808)}
+h1{font-size:45px;margin:0 0 18px}
+.gold{color:#e2b95e}
+.hero p{color:#bbb;font-size:17px}
+button{background:#d6ad55;border:0;padding:14px 25px;border-radius:5px;font-weight:bold;cursor:pointer}
+section{padding:45px 7%}
+h2{color:#e2b95e}
+.search{padding:14px;width:100%;max-width:500px;border-radius:5px;border:1px solid #555;background:#171717;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#171717;padding:22px;border:1px solid #333;border-radius:8px}
+.card h3{color:#e2b95e}
+.card p{color:#bbb}
+footer{text-align:center;padding:30px;color:#888;border-top:1px solid #333}
+@media(max-width:600px){h1{font-size:34px}nav a{margin-left:8px;font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">GLOBAL TICKET HUB</div>
+<nav><a href="#events">Events</a><a href="#categories">Categories</a><a href="#sell">Sell Tickets</a></nav>
+</header>
+<div class="hero">
+<h1>Your Gateway to <span class="gold">Every Experience.</span></h1>
+<p>Discover unforgettable events and access experiences around the world.</p>
+<a href="#events"><button>Explore Events</button></a>
+</div>
+<section id="categories">
+<h2>Explore Categories</h2>
+<div class="grid">
+<div class="card"><h3>🎵 Concerts & Music</h3><p>Discover live music experiences.</p></div>
+<div class="card"><h3>⚽ Football</h3><p>Find tickets to exciting matches.</p></div>
+<div class="card"><h3>🏀 Basketball</h3><p>Experience the excitement live.</p></div>
+<div class="card"><h3>🎉 Festivals</h3><p>Explore festivals worldwide.</p></div>
+</div>
+</section>
+<section id="events">
+<h2>Discover Events</h2>
+<input class="search" type="search" placeholder="Search events or locations..." oninput="searchEvents(this.value)">
+<div class="grid" id="eventList">
+<div class="card"><h3>Live Music Experience</h3><p>Concert • Worldwide</p><p>Event listing coming soon.</p></div>
+<div class="card"><h3>Football Experience</h3><p>Sports • Worldwide</p><p>Event listing coming soon.</p></div>
+<div class="card"><h3>Global Festival</h3><p>Festival • Worldwide</p><p>Event listing coming soon.</p></div>
+</div>
+</section>
+<section id="sell">
+<h2>Are You an Event Organizer?</h2>
+<p>Apply to list your event on Global Ticket Hub.</p>
+<p>All sellers must undergo verification before listing tickets.</p>
+<a href="mailto:hello@globaltickethub.com"><button>Contact Our Team</button></a>
+</section>
+<footer>
+<p>© 2026 Global Ticket Hub. All rights reserved.</p>
+<p>Your Gateway to Every Experience.</p>
+<p>Independent ticket marketplace. Listings are subject to verification.</p>
+</footer>
+<script>
+function searchEvents(value){
+document.querySelectorAll('#eventList .card').forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(value.toLowerCase())?'block':'none';
+});
+}
+</script>
+</body>
+</html>
